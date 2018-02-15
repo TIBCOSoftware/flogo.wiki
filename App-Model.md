@@ -5,7 +5,7 @@ The updated app model to be available in 0.5.2 is as follows:
    "name":"test",
    "type":"flogo:app",
    "version":"0.0.1",
-   **"appModel":"0.0.2"**,
+   **"appModel":"2.0.0"**,
    "description":"My flogo application description",
    "triggers":[ 
       { 
