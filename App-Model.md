@@ -60,19 +60,15 @@ The updated app model to be available in 0.5.2 is as follows:
             },
             "tasks":[ 
                { 
-                  "id":"blah",
+                  "id":"FirstLog",
                   "type":"iterator",
                   "settings":{ 
                      "iterate":"10"
                   },
                   "activity":{ 
-                     "ref":"log activityref",
-                     "input":{ 
- 
-                     },
-                     "output":{ 
- 
-                     },
+                     "ref":"github.com/TIBCOSoftware/flogo-contrib/action/flow",
+                     "input":{ },
+                     "output":{ },
                      "mappings":{ 
                         "input":[ 
                            { 
@@ -85,25 +81,21 @@ The updated app model to be available in 0.5.2 is as follows:
                   }
                },
                { 
-                  "id":"blah2",
+                  "id":"SecondLog",
                   "activity":{ 
-                     "ref":"log activityref",
+                     "ref":"github.com/TIBCOSoftware/flogo-contrib/action/flow",
                      "input":{ 
- 
+                        "message":"test message"
                      },
-                     "output":{ 
- 
-                     },
-                     "mappings":{ 
- 
-                     }
+                     "output":{ },
+                     "mappings":{ }
                   }
                }
             ],
             "links":[ 
                { 
-                  "from":"blah",
-                  "to":"blah2",
+                  "from":"FirstLog",
+                  "to":"SecondLog",
                   "type":"expression",
                   "value":"$flow.orderId > 1000"
                }
