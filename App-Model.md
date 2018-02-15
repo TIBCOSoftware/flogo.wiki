@@ -42,20 +42,11 @@ The updated app model to be available in 0.5.2 is as follows:
          "data":{ 
             "metadata":{ 
                "input":[ 
-                  { 
-                     "name":"customerId",
-                     "type":"string"
-                  },
-                  { 
-                     "name":"orderId",
-                     "type":"string"
-                  }
+                  { "name":"customerId", "type":"string" },
+                  { "name":"orderId", "type":"string" }
                ],
                "output":[ 
-                  { 
-                     "name":"value",
-                     "type":"string"
-                  }
+                  { "name":"value", "type":"string" }
                ]
             },
             "tasks":[ 
