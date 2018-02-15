@@ -20,7 +20,7 @@ The updated app model to be available in 0.5.2 is as follows:
                    "ref":"github.com/TIBCOSoftware/flogo-contrib/action/flow",
                    "data":{ 
                           "flowURI":"res://flow:myflow"
-                    }
+                    },
                    "mappings":{ 
                        "input":[ 
                         ],
