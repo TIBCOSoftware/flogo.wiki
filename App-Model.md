@@ -1,5 +1,114 @@
 The updated app model to be available in 0.5.2 is as follows:
 
 ```json
-
+{ 
+   "name":"test",
+   "type":"flogo:app",
+   **"version":"0.0.2",**
+   "description":"My flogo application description",
+   "triggers":[ 
+      { 
+         "id":"my_rest_trigger",
+         "ref":"github.com/TIBCOSoftware/flogo-contrib/trigger/rest",
+         "settings":{ 
+            "port":"9233"
+         },
+         "handlers":[ 
+            { 
+               **"action": { 
+                   "ref":"github.com/TIBCOSoftware/flogo-contrib/action/flow",
+                   "data":{ 
+                          "flowPath":"res://flow:myflow"
+                    }
+                   "mappings":{ 
+                       "input":[ 
+                        ],
+                       "output":[ 
+                       ]
+                   }
+                },**
+               "settings":{ 
+                  "method":"GET",
+                  "path":"/test"
+               },
+            }
+         ]
+      }
+   ],
+   "resources":[ 
+      { 
+         **"id":"flow:myflow",**
+         "data":{ 
+            "metadata":{ 
+               "input":[ 
+                  { 
+                     "name":"customerId",
+                     "type":"string"
+                  },
+                  { 
+                     "name":"orderId",
+                     "type":"string"
+                  }
+               ],
+               "output":[ 
+                  { 
+                     "name":"value",
+                     "type":"string"
+                  }
+               ]
+            },
+            "tasks":[ 
+               { 
+                  "id":"blah",
+                  "type":"iterator",
+                  "settings":{ 
+                     "iterate":"10"
+                  },
+                  "activity":{ 
+                     "ref":"log activityref",
+                     "input":{ 
+ 
+                     },
+                     "output":{ 
+ 
+                     },
+                     "mappings":{ 
+                        "input":[ 
+                           { 
+                              "type":"assign",
+                              "value":"$current.iteration.key",
+                              "mapTo":"message"
+                           }
+                        ]
+                     }
+                  }
+               },
+               { 
+                  "id":"blah2",
+                  "activity":{ 
+                     "ref":"log activityref",
+                     "input":{ 
+ 
+                     },
+                     "output":{ 
+ 
+                     },
+                     "mappings":{ 
+ 
+                     }
+                  }
+               }
+            ],
+            "links":[ 
+               { 
+                  "from":"blah",
+                  "to":"blah2",
+                  "type":"expression",
+                  "value":"$flow.orderId > 1000"
+               }
+            ]
+         }
+      }
+   ]
+}
 ```
