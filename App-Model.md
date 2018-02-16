@@ -39,7 +39,9 @@ The updated app model to be available in 0.5.2 is as follows:
    "resources":[ 
       { 
          **"id":"flow:myflow",**
-         "data":{ 
+         "data": {
+            "name": "My Flow",
+            "description": "Example description",
             "metadata":{ 
                "input":[ 
                   { "name":"customerId", "type":"string" },
@@ -58,7 +60,6 @@ The updated app model to be available in 0.5.2 is as follows:
                   },
                   "activity":{ 
                      "ref":"github.com/TIBCOSoftware/flogo-contrib/action/flow",
-                     "input":{ },
                      "output":{ },
                      "mappings":{ 
                         "input":[ 
@@ -76,7 +77,7 @@ The updated app model to be available in 0.5.2 is as follows:
                   "activity":{ 
                      "ref":"github.com/TIBCOSoftware/flogo-contrib/action/flow",
                      "input":{ 
-                        "message":"test message"
+                        "message": "test message"
                      },
                      "output":{ },
                      "mappings":{ }
@@ -91,8 +92,23 @@ The updated app model to be available in 0.5.2 is as follows:
                   "value":"$flow.orderId > 1000"
                }
             ]
-         }
-      }
+         },
+         "errorHandler": {
+           "tasks": [
+             { 
+                "id":"SecondLog",
+                "activity":{ 
+                "ref":"github.com/TIBCOSoftware/flogo-contrib/activity/log",
+                "input":{ 
+                  "message": "log in error handler"
+                },
+               "output":{ },
+               "mappings":{ }
+             }
+           }
+         ]
+       }
+     }
    ]
 }
 ```
