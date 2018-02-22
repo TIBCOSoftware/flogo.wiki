@@ -5,7 +5,7 @@ The updated app model to be available in 0.5.2 is as follows:
    "name":"test",
    "type":"flogo:app",
    "version":"0.0.1",
-   **"appModel":"1.0.0"**,
+   **"appModel":"1.0.0",**
    "description":"My flogo application description",
    "triggers":[ 
       { 
@@ -31,7 +31,7 @@ The updated app model to be available in 0.5.2 is as follows:
                "settings":{ 
                   "method":"GET",
                   "path":"/test"
-               },
+               }
             }
          ]
       }
@@ -91,24 +91,24 @@ The updated app model to be available in 0.5.2 is as follows:
                   "type":"expression",
                   "value":"$flow.orderId > 1000"
                }
-            ]
-         },
-         "errorHandler": {
-           "tasks": [
-             { 
-                "id":"SecondLog",
-                "activity":{ 
-                "ref":"github.com/TIBCOSoftware/flogo-contrib/activity/log",
-                "input":{ 
-                  "message": "log in error handler"
-                },
-               "output":{ },
-               "mappings":{ }
-             }
-           }
-         ]
-       }
-     }
+            ],
+            "errorHandler": {
+               "tasks": [
+                  { 
+                     "id":"SecondLog",
+                     "activity":{ 
+                         "ref":"github.com/TIBCOSoftware/flogo-contrib/activity/log",
+                         "input":{ 
+                             "message": "log in error handler"
+                         },
+                         "output":{ },
+                         "mappings":{ }
+                     }
+                  }
+               ]
+            }
+         }
+      }    
    ]
 }
 ```
