@@ -54,6 +54,7 @@ The updated app model to be available in 0.5.2 is as follows:
             "tasks":[ 
                { 
                   "id":"FirstLog",
+                  "name": "FirstLog",
                   "type":"iterator",
                   "settings":{ 
                      "iterate":"10"
@@ -74,6 +75,7 @@ The updated app model to be available in 0.5.2 is as follows:
                },
                { 
                   "id":"SecondLog",
+                  "name":"SecondLog",
                   "activity":{ 
                      "ref":"github.com/TIBCOSoftware/flogo-contrib/action/flow",
                      "input":{ 
