@@ -69,10 +69,34 @@ Sometimes grouping of properties is desired for convenience and naming consisten
      {
        "name": <PROPERTY_NAME>, # Name of property
        "type": <PROPERTY_TYPE>, # Type of property. Supported Types - string, boolean, long, double, integer
-       "group": <>
+       "group": <HIERARCHICAL_PATH>,
        "defaultValue": <PROPERTY_DEFAULT_VALUE>
      }
    ],
  .....
 }
 ```
+e.g. 
+```
+   [
+     {
+       "name": "DB_URL",
+       "group": "services/inventory/postgres"
+       "type": "string"
+       "defaultValue": "postges://localhost:5233/mydb", // Used when FLOGO_APP_PROFILE_NAME is not set
+       "profile": {
+          "prod": "postges://postrges.cloud.com/proddb" // Used when FLOGO_APP_PROFILE_NAME=prod is set
+       }
+     },
+     {
+       "name": "DB_URL",
+       "group": "services/approve/postgres"
+       "type": "string"
+       "defaultValue": "postges://localhost:5233/mydb", // Used when FLOGO_APP_PROFILE_NAME is not set
+       "profile": {
+          "prod": "postges://postrges.cloud.com/proddb" // Used when FLOGO_APP_PROFILE_NAME=prod is set
+       }
+     }
+   ]
+```
+These properties can be referenced by $property.services.approve.postgres.DB_URL or $property.services.inventory.postgres.DB_URL
