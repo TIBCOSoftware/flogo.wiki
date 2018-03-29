@@ -59,7 +59,7 @@ e.g. In following example, DB_URL property can use two different values based on
 ```
 
 # Grouping of properties
-Sometimes grouping of properties is desired for convenience and naming consistency. e.g. LOG_LEVLE property for both Inventory and Approve services.
+Sometimes grouping of properties is desired for convenience and naming consistency. e.g. DB_URL property for both Inventory and Approve services.
 
 ```json
 {
