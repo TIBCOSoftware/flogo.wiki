@@ -59,7 +59,7 @@ e.g. In following example, DB_URL property can use two different values based on
 ```
 
 # Grouping of properties
-Sometimes grouping of properties is desired for convenience and naming consistency. e.g. DB_URL property for both Inventory and Approve services.
+Sometimes grouping of properties is desired for convenience and naming consistency. e.g. same DB_URL property name for both Inventory and Approval services instead of INVENTORY_SERVICE_DB_URL and APPROVAL_SERVICE_DB_URL 
 
 ```json
 {
@@ -90,7 +90,7 @@ e.g.
      },
      {
        "name": "DB_URL",
-       "group": "services/approve/postgres"
+       "group": "services/approval/postgres"
        "type": "string"
        "defaultValue": "postges://localhost:5233/mydb", // Used when FLOGO_APP_PROFILE_NAME is not set
        "profile": {
@@ -99,4 +99,4 @@ e.g.
      }
    ]
 ```
-These properties can be referenced by **$property.services.approve.postgres.DB_URL** or **$property.services.inventory.postgres.DB_URL**
+These properties can be referenced by **$property.services.approval.postgres.DB_URL** or **$property.services.inventory.postgres.DB_URL**
