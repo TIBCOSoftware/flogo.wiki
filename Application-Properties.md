@@ -21,7 +21,7 @@ For simple usecases, following model should be sufficient.
  .....
 }
 ```
-These properties can be referenced by $property.<PROPERTY_NAME>
+These properties can be referenced by **$property.<PROPERTY_NAME>**
 
 # Profiles
 The profiles are very easy way to switch desired configuration without rebuilding your application. e.g. In dev environment you want to connect to a service running locally whereas in prod environment you want to use cloud service.
@@ -99,4 +99,4 @@ e.g.
      }
    ]
 ```
-These properties can be referenced by $property.services.approve.postgres.DB_URL or $property.services.inventory.postgres.DB_URL
+These properties can be referenced by **$property.services.approve.postgres.DB_URL** or **$property.services.inventory.postgres.DB_URL**
