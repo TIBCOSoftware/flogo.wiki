@@ -58,4 +58,19 @@ e.g.
      }
    ]
 ```
+
+```
+   [
+     {
+       "name": "services.inventory.postgres.DB_URL",
+       "type": "string"
+       "value": "$env[ENV_DB_URL]"
+     },
+     {
+       "name": "services.approval.postgres.DB_URL",
+       "type": "string"
+       "value": "postges://localhost:5233/mydb"
+     }
+   ]
+```
 These properties can be referenced by **$property[services.approval.postgres.DB_URL]** or **$property[services.inventory.postgres.DB_URL]**
