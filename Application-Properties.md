@@ -21,7 +21,7 @@ For simple usecases, following model should be sufficient.
  .....
 }
 ```
-These properties can be referenced by **$property.<PROPERTY_NAME>**
+These properties can be referenced by **$property[<PROPERTY_NAME>]**
 
 # Profiles
 A developer can switch to a certain profile by setting **FLOGO_APP_PROFILE_FILE** environment variable.
