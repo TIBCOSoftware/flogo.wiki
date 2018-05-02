@@ -1,6 +1,10 @@
 # Initial Proposal for "Flynn Script"
 
-The concept is to allow the creation of a flogo application using a scripting paradigm as an alternative to a json configuration file.  The scripting is intended to be specific to the use case of creating a flogo application and is not intended to be a generic scripting language.  Given this, the goal was to create something that feels like programming, but at the same time not bogged down by traditional language constructs and syntax.
+The concept is to allow the creation of a flogo application using a scripting paradigm as an alternative to a json configuration file.  The scripting is intended to be specific to the use case of creating a flogo application and is not intended to be a generic scripting language.  Given this, the goal is to:
+
+* Create a programming like interface, almost the feeling of pseudo code
+* Remove the burden of traditional programming language constructs and syntax
+* Simplify the understanding of the application logic with a limit on verbosity
 
 
 ### Sample Script
