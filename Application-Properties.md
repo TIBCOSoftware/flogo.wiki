@@ -7,18 +7,18 @@ Here is proposal to let Flogo developers define application level properties whi
 
 # Simple usecases
 For simple usecases, following model should be sufficient.
-```json
+```json5
 {
   "name": "FlogoApp",
   ....
   "properties": [
      {
-       "name": <PROPERTY_NAME>, # Name of property
-       "type": <PROPERTY_TYPE>, # Type of property. Supported Types - string, boolean, long, double, integer, object
+       "name": <PROPERTY_NAME>, // Name of property
+       "type": <PROPERTY_TYPE>, // Type of property. Supported Types - string, boolean, long, double, integer, object
        "value": <PROPERTY_DEFAULT_VALUE>
      }
    ],
- .....
+ ...
 }
 ```
 These properties can be referenced by **$property[<PROPERTY_NAME>]**
@@ -29,14 +29,14 @@ A developer can switch to a certain profile by setting **FLOGO_APP_PROFILE_FILE*
 # Grouping of properties
 Sometimes grouping of properties is desired for convenience and naming consistency. e.g. same DB_URL property name for both Inventory and Approval services instead of INVENTORY_SERVICE_DB_URL and APPROVAL_SERVICE_DB_URL 
 
-```json
+```json5
 {
   "name": "FlogoApp",
   ....
   "properties": [
      {
-       "name": <HIERARCHICAL_PATH>.<PROPERTY_NAME>, # Name of property
-       "type": <PROPERTY_TYPE>, # Type of property. Supported Types - string, boolean, long, double, integer
+       "name": <HIERARCHICAL_PATH>.<PROPERTY_NAME>, // Name of property
+       "type": <PROPERTY_TYPE>, // Type of property. Supported Types - string, boolean, long, double, integer
        "value": <PROPERTY_DEFAULT_VALUE>
      }
    ],
@@ -44,7 +44,7 @@ Sometimes grouping of properties is desired for convenience and naming consisten
 }
 ```
 e.g. 
-```
+```json5
    [
      {
        "name": "services.inventory.postgres.DB_URL",
@@ -59,7 +59,7 @@ e.g.
    ]
 ```
 
-```
+```json5
    [
      {
        "name": "services.inventory.postgres.DB_URL",
