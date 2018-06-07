@@ -63,4 +63,60 @@ func main() {
 
 ```
 
+Running Activities:
+```go
+func main() {
+
+	app := flogo.NewApp()
+
+	trg := app.NewTrigger(&rest.RestTrigger{}, map[string]interface{}{"port": 8080})
+	trg.NewFuncHandler(map[string]interface{}{"method": "GET", "path": "/blah"}, RunActivities)
+
+	e, err := flogo.NewEngine(app)
+
+	if err != nil {
+		logger.Error(err)
+		return
+	}
+
+	engine.RunEngine(e)
+}
+
+func RunActivities(ctx context.Context, inputs map[string]*data.Attribute) (map[string]*data.Attribute, error) {
+
+	in := map[string]interface{}{"message": "test"}
+	_, err := flogo.EvalActivity(&log.LogActivity{}, in)
+
+	if err != nil {
+		return nil, err
+	}
+
+	return nil, nil
+}
+```
+
+Running Activity Action:
+```go
+func main() {
+
+	app := flogo.NewApp()
+
+	trg := app.NewTrigger(&rest.RestTrigger{}, map[string]interface{}{"port": 8080})
+	h := trg.NewHandler(map[string]interface{}{"method": "GET", "path": "/blah/:id"})
+	a := h.NewAction(&activity.ActivityAction{}, map[string]interface{}{"ref": "github.com/TIBCOSoftware/flogo-contrib/activity/log"})
+	a.SetInputMappings("message=$.pathParams.id")
+	a.SetOutputMappings("code=200")
+
+	e, err := flogo.NewEngine(app)
+
+	if err != nil {
+		logger.Error(err)
+		return
+	}
+
+	engine.RunEngine(e)
+}
+```
+
+
 Branch: https://github.com/TIBCOSoftware/flogo-lib/tree/go_api
