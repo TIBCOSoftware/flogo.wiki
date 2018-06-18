@@ -73,3 +73,104 @@ Assume we have 2 level array, how to access first level data from second level?
 Some approaches
 * $current["FlowinputLevel1"].id
 * $current["arrayinputLevel1.arrayInputLevel2"].id
+
+## Examples.
+Taking an exmaple that I want to map dealer vehicles to people's car, here are both JSON structrue.
+
+**Note:**
+I assume we choose $element as final array resovler.
+
+Dealers
+```
+{
+    "dealer": {
+        "address": {
+            "city": "",
+            "street": "",
+            "zipcode": ""
+        },
+        "name": "toyota",
+        "vehicles": [
+            {
+                "color": "",
+                "make": "",
+                "model": "",
+                "supliers": [
+                    {
+                        "name": "",
+                        "part": ""
+                    }
+                ],
+                "year": ""
+            }
+        ]
+    }
+}
+```
+People
+```
+{
+    "people": {
+        "fullname": "Bob...",
+        "cars": [
+            {
+                "color": "",
+                "make": "",
+                "model": "",
+                "supliers": [
+                    {
+                        "name": "",
+                        "part": "",
+                        "vehicleMake":""
+                    }
+                ],
+                "year": ""
+            }
+        ]
+    }
+}
+```
+Mapping
+```
+{
+    "fields": [
+        {
+            "from": "$element.make",
+            "to": "$element.make",
+            "type": "primitive"
+        },
+        {
+            "from": "$element.model",
+            "to": "$element.model",
+            "type": "primitive"
+        },
+        {
+            "fields": [
+                {
+                    "from": "$element.name",
+                    "to": "$element.name",
+                    "type": "primitive"
+                },
+                {
+                    "from": "$element.part",
+                    "to": "$element.part",
+                    "type": "primitive"
+                },
+                {
+                    "from": "$element["vehicles"].make",
+                    "to": "$element.vehicleMake",
+                    "type": "primitive"
+                }
+            ],
+            "from": "$element.supliers",
+            "to": "$element.supliers",
+            "type": "foreach"
+        }
+    ],
+    "from": "$.body.dealer.vehicles",
+    "to": "people.cars",
+    "type": "foreach"
+}
+```
+1. Using `$element` to access current arrray context value, such as: `$element.model`
+2. Using `$element["nodename"]` to access parent array context value, such as: `$element["vehicles"].make`
