@@ -118,5 +118,15 @@ func main() {
 }
 ```
 
+## Generating Metadata
+Currently, in order to generate the necessary metadata for contributed activities and triggers, you must run `go generate` before you build your app.  This will traverse the library source and generate the corresponding metadata for activities and triggers that you are using.
+
+Add the following to your main go file:
+
+```go
+//go:generate go run github.com/TIBCOSoftware/flogo-lib/flogo/gen/gen.go  <path to src>
+```
+
+## Code
 
 Branch: https://github.com/TIBCOSoftware/flogo-lib/tree/go_api
