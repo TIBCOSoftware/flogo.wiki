@@ -124,8 +124,9 @@ Currently, in order to generate the necessary metadata for contributed activitie
 Add the following to your main go file:
 
 ```go
-//go:generate go run github.com/TIBCOSoftware/flogo-lib/flogo/gen/gen.go  <path to src>
+//go:generate go run <path to flogo gen.go file>  <path to src>
 ```
+Path to flogo gen.go is relative to path of file with generate. Ex. ```../github.com/TIBCOSoftware/flogo-lib/flogo/gen/gen.go```
 
 ## Code
 
