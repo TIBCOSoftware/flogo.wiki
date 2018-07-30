@@ -2,6 +2,7 @@ The [flogo-cli](https://github.com/TIBCOSoftware/flogo-cli/) is a great tool to 
 * Update the CLI experience using a CLI framework
 * Provide a cleaner build experience
 * Build a plugin-based CLI
+* Change dep
 
 # CLI Framework
 The current version of the CLI uses our own implementation of certain core features of Golang. This is awesome, but we could also leverage an existing framework like [Cobra](https://github.com/spf13/cobra) or [Urfave CLI](https://github.com/urfave/cli). This will make it easier to maintain and extend the CLI. An example of how the CLI would look can be found [here](https://github.com/retgits/fgen). This implementation makes use of [Cobra](https://github.com/spf13/cobra) to generate the commands and help texts (Cobra is also capable of handling things like bash completion)
@@ -78,3 +79,6 @@ A command like `flogo plugin install --url ...` would get the files and put them
 * flogo-generate: the capability to generate new extensions (for which we have a different binary, flogogen, today)
 
 This way a developer that has no interest in building device apps today, can select to only install the core and the apps part. Later on he can decide to install other plugins as needed
+
+# Change dep
+`dep` is a great management tool, but currently the Go community is moving towards `vgo`. At the same time, we're seeing tons of issues with dependencies and branches. As we're moving to build a new CLI we should consider deprecating our usage of dep and investigate whether vgo will work.
