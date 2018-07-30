@@ -1,11 +1,11 @@
-The updated app model to be available in 0.5.2 is as follows:
+The updated app model to be available in 0.5.6 is as follows:
 
 ```json
 { 
    "name":"test",
    "type":"flogo:app",
    "version":"0.0.1",
-   **"appModel":"1.0.0",**
+   "appModel":"1.0.0",
    "description":"My flogo application description",
    "triggers":[ 
       { 
@@ -16,7 +16,7 @@ The updated app model to be available in 0.5.2 is as follows:
          },
          "handlers":[ 
             { 
-               **"action": { 
+               "action": { 
                    "ref":"github.com/TIBCOSoftware/flogo-contrib/action/flow",
                    "data":{ 
                           "flowURI":"res://flow:myflow"
@@ -27,18 +27,42 @@ The updated app model to be available in 0.5.2 is as follows:
                        "output":[ 
                        ]
                    }
-                },**
+                },
                "settings":{ 
                   "method":"GET",
                   "path":"/test"
+               }
+            },
+            { 
+               "action": { 
+                   **"id":"sharedAction",**
+                   "mappings":{ 
+                       "input":[ 
+                        ],
+                       "output":[ 
+                       ]
+                   }
+                },
+               "settings":{ 
+                  "method":"GET",
+                  "path":"/test2"
                }
             }
          ]
       }
    ],
+   **"actions":[ 
+      { 
+         "id" :"sharedAction",
+         "ref":"github.com/TIBCOSoftware/flogo-contrib/action/flow",
+          "data":{ 
+             "flowURI":"res://flow:myflow"
+          },
+      }
+   ],**
    "resources":[ 
       { 
-         **"id":"flow:myflow",**
+         "id":"flow:myflow",
          "data": {
             "name": "My Flow",
             "description": "Example description",
