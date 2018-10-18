@@ -1,5 +1,5 @@
 With many contributions being added to the OSS, it is very useful to gather events for tracing/monitoring purposes. 
-In _**OSS 0.5.7**_, we added new mechanism that can allow contributions to publish or gather events.
+In _**OSS 0.5.7**_, we added new mechanism that can allow contributions to publish events or subscribe to events.
 
 # Publish Event
 Any contribution can publish an event as shown in below:
