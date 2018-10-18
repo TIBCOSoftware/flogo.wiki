@@ -18,7 +18,7 @@ https://github.com/TIBCOSoftware/flogo-contrib/blob/master/action/flow/event/flo
 https://github.com/TIBCOSoftware/flogo-contrib/blob/master/action/flow/instance/taskinst.go
 
 # Register Event Listener
-You can register a listener for set of event types as shown in below:
+You can register a listener for the set of event types as shown in below:
 ```
 package mylistener
 import github.com/TIBCOSoftware/flogo-lib/core/event
