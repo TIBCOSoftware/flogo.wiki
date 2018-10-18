@@ -11,6 +11,8 @@ event.PostEvent(<EVENT_TYPE>, <EVENT_DATA>)
 ```
 > For better performance, ensure that at-least one listener is registered for given event type by calling _event.HasListener(<EVENT_TYPE>)_ before constructing event data.
 
+> To turn off events, set FLOGO_PUBLISH_AUDIT_EVENTS=false
+
 ### Reference Implementation(Flow action)
 https://github.com/TIBCOSoftware/flogo-contrib/blob/master/action/flow/event/flowevents.go https://github.com/TIBCOSoftware/flogo-contrib/blob/master/action/flow/instance/instance.go
 https://github.com/TIBCOSoftware/flogo-contrib/blob/master/action/flow/instance/taskinst.go
