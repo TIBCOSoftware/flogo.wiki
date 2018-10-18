@@ -35,7 +35,7 @@ func (ls *MyListener) Name() string {
 }
 
 func (ls *MyListener) HandleEvent(evt *core.EventContext) error {
-        switch t := evt.GetEvent().(type) {
+        switch evt.GetType() {
 	case <EVENT_TYPE1>:
 	case <EVENT_TYPE2>:
 	}
