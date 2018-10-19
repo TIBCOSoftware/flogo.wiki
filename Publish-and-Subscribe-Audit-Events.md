@@ -26,6 +26,8 @@ import github.com/TIBCOSoftware/flogo-lib/core/event
 func init() {
 	event.RegisterEventListener(&MyListener{name: "Listener1"}, []string{<EVENT_TYPE1>,<EVENT_TYPE2>})
 }
+
+// event.EventListener implementation
 type MyListener struct {
 	name   string
 }
