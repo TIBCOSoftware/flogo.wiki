@@ -2,7 +2,7 @@ With many contributions being added to the OSS, it is very useful to gather even
 In _**OSS 0.5.7**_, we added new mechanism that can allow contributions to publish events or subscribe to events.
 
 # Publish Event
-Any contribution can publish an event as shown in below:
+Any contribution can publish an event as shown below:
 ```
 import github.com/TIBCOSoftware/flogo-lib/core/event
 
@@ -18,7 +18,7 @@ https://github.com/TIBCOSoftware/flogo-contrib/blob/master/action/flow/event/flo
 https://github.com/TIBCOSoftware/flogo-contrib/blob/master/action/flow/instance/taskinst.go
 
 # Register Event Listener
-You can register a listener for the set of event types as shown in below:
+You can register a listener for the set of event types as shown below:
 ```
 package mylistener
 import github.com/TIBCOSoftware/flogo-lib/core/event
