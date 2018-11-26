@@ -74,3 +74,18 @@ e.g.
    ]
 ```
 These properties can be referenced by **$property[services.approval.postgres.DB_URL]** or **$property[services.inventory.postgres.DB_URL]**
+
+# Overriding app properties at runtime
+You can override app properties at runtime in two ways:
+**Using JSON:**
+Define your new value for a given app prop in a json file as shown below:
+_props.json_
+{
+ "MyProp1": "This is new value",
+ "MyProp2": 20
+}
+
+Run app with ```FLOGO_APP_PROPS_OVERRIDE=props.json ./MyApp```
+
+**Using Key/Value pair:**
+Run app with ```FLOGO_APP_PROPS_OVERRIDE="MyProp1=This is newvalue,MyProp2=30" ./MyApp```
