@@ -80,12 +80,13 @@ You can override app properties at runtime in two ways:
 
 **Using JSON:**
 Define your new value for a given app prop in a json file as shown below:
+```
 _props.json_
 {
  "MyProp1": "This is new value",
  "MyProp2": 20
 }
-
+```
 Run app with ```FLOGO_APP_PROPS_OVERRIDE=props.json ./MyApp```
 
 **Using Key/Value pair:**
