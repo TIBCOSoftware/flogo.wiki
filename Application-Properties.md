@@ -77,6 +77,7 @@ These properties can be referenced by **$property[services.approval.postgres.DB_
 
 # Overriding app properties at runtime
 You can override app properties at runtime in two ways:
+
 **Using JSON:**
 Define your new value for a given app prop in a json file as shown below:
 _props.json_
