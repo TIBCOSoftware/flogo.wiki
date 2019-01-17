@@ -99,7 +99,7 @@ Just implement following interface and register implementation with the runtime:
 // PropertyValueResolver used to resolve value from external configuration like env, file etc
 type PropertyValueResolver interface {
 	// Should return value and true if the given application property exists in the external configuration otherwise should return nil and false.
-	LookupValue(key string) (interface{}, bool)
+	LookupValue(propertyName string) (interface{}, bool)
 }
 ```
 ** Sample Resolver ** 
