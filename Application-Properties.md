@@ -91,3 +91,35 @@ Run app with ```FLOGO_APP_PROPS_OVERRIDE=props.json ./MyApp```
 
 **Using Key/Value pair:**
 Run app with ```FLOGO_APP_PROPS_OVERRIDE="MyProp1=This is newvalue,MyProp2=30" ./MyApp```
+
+# Working with external configuration management services
+You can plug-in your own value resolver to resolve application property value from external configuration management services Consul, Spring Cloud Config etc.
+Just implement following interface and register implementation with the runtime:
+```go
+// PropertyValueResolver used to resolve value from external configuration like env, file etc
+type PropertyValueResolver interface {
+	// Should return value and true if the given application property exists in the external configuration otherwise should return nil and false.
+	LookupValue(key string) (interface{}, bool)
+}
+```
+** Sample Resolver ** 
+```go
+package sampleresolver
+
+type SamplePropertyResolver struct {
+}
+
+func init() {
+  app.RegisterPropertyValueResolver("sampleresolver", &SamplePropertyResolver{})
+}
+
+func (resolver *SamplePropertyResolver) LookupValue(propertyName string) (interface{}, bool) {
+   // Resolve property value
+  return some_value, true
+}
+```
+Set `FLOGO_APP_PROPS_RESOLVERS` to `sampleresolver` while running application.
+e.g. 
+```
+FLOGO_APP_PROPS_RESOLVERS=sampleresolver ./<app_binary>
+```
