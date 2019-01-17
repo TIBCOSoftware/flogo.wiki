@@ -102,7 +102,7 @@ type PropertyValueResolver interface {
 	LookupValue(propertyName string) (interface{}, bool)
 }
 ```
-** Sample Resolver ** 
+**Sample Resolver** 
 ```go
 package sampleresolver
 
