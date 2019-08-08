@@ -4,7 +4,7 @@ In _**OSS 0.5.7**_, we added new mechanism that can allow contributions to publi
 # Publish Event
 Any contribution can publish an event as shown below:
 ```
-import github.com/TIBCOSoftware/flogo-lib/core/event
+import "github.com/project-flogo/core/engine/event"
 
 .....
 event.PostEvent(<EVENT_TYPE>, <EVENT_DATA>)
@@ -14,14 +14,15 @@ event.PostEvent(<EVENT_TYPE>, <EVENT_DATA>)
 > To turn off events, set FLOGO_PUBLISH_AUDIT_EVENTS=false
 
 ### Reference Implementation(Flow action)
-https://github.com/TIBCOSoftware/flogo-contrib/blob/master/action/flow/event/flowevents.go https://github.com/TIBCOSoftware/flogo-contrib/blob/master/action/flow/instance/instance.go
-https://github.com/TIBCOSoftware/flogo-contrib/blob/master/action/flow/instance/taskinst.go
+https://github.com/project-flogo/flow/tree/master/support/event/flowevents.go 
+https://github.com/project-flogo/flow/tree/master/instance/instance.go
+https://github.com/project-flogo/flow/tree/master/instance/taskinst.go
 
 # Register Event Listener
 You can register a listener for the set of event types as shown below:
 ```
 package mylistener
-import github.com/TIBCOSoftware/flogo-lib/core/event
+import github.com/project-flogo/core/engine/event
 
 func init() {
 	event.RegisterEventListener(&MyListener{name: "Listener1"}, []string{<EVENT_TYPE1>,<EVENT_TYPE2>})
@@ -51,9 +52,9 @@ In below example, listener is registered for Flow and Task events published by F
 package main
 
 import (
-	"github.com/TIBCOSoftware/flogo-lib/logger"
-	core "github.com/TIBCOSoftware/flogo-lib/core/event"
-	flow "github.com/TIBCOSoftware/flogo-contrib/action/flow/event"
+	core "github.com/project-flogo/core/engine/event"
+	"github.com/project-flogo/core/support/log"
+	flow "github.com/project-flogo/flow/support/event"
 )
 
 func init() {
